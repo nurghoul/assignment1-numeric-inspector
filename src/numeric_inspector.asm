@@ -13,6 +13,19 @@ section .data
 
 section .bss
     stored_byte         resb 1
+    stored_word         resw 1
+    stored_dword        resd 1
+    stored_qword        resq 1
+    stored_first        resq 1
+    stored_second       resq 1
+    sum_result          resq 1
+    difference_result   resq 1
+    product_result      resq 1
+    quotient_result     resq 1
+    remainder_result    resq 1
+    signed_result       resq 1
+    scaled_result       resq 1
+    match_flag          resb 1
 
 section .text
     global main
@@ -26,8 +39,21 @@ main:
     push r14
     push r15
 
-    mov al, byte [byte_value]
-    mov byte [stored_byte], al
+    movzx rax, byte [byte_value]
+    mov r8, rax
+    movzx rax, word [word_value]
+    mov r9, rax
+    mov r10d, dword [dword_value]
+    mov r11, qword [qword_value]
+    mov r12, qword [first_number]
+    mov r13, qword [second_number]
+
+    mov byte [stored_byte], r8b
+    mov word [stored_word], r9w
+    mov dword [stored_dword], r10d
+    mov qword [stored_qword], r11
+    mov qword [stored_first], r12
+    mov qword [stored_second], r13
 
     pop r15
     pop r14
