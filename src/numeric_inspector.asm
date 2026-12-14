@@ -80,6 +80,38 @@ main:
     imul rax, r12, MULTIPLIER
     mov qword [scaled_result], rax
 
+verify:
+    mov byte [match_flag], 0
+
+    mov al, byte [stored_byte]
+    cmp al, byte [byte_value]
+    jne finish
+    mov ax, word [stored_word]
+    cmp ax, word [word_value]
+    jne finish
+    mov eax, dword [stored_dword]
+    cmp eax, dword [dword_value]
+    jne finish
+    mov rax, qword [stored_qword]
+    cmp rax, qword [qword_value]
+    jne finish
+    mov rax, qword [stored_first]
+    cmp rax, qword [first_number]
+    jne finish
+    mov rax, qword [stored_second]
+    cmp rax, qword [second_number]
+    jne finish
+
+    mov byte [match_flag], 1
+
+finish:
+    mov r14, qword [signed_result]
+    mov r15, qword [product_result]
+    mov rbx, qword [sum_result]
+    mov rcx, qword [difference_result]
+    mov rsi, qword [quotient_result]
+    mov rdi, qword [remainder_result]
+
     pop r15
     pop r14
     pop r13
