@@ -55,6 +55,31 @@ main:
     mov qword [stored_first], r12
     mov qword [stored_second], r13
 
+    mov rax, r12
+    add rax, r13
+    mov qword [sum_result], rax
+
+    mov rax, r12
+    sub rax, r13
+    mov qword [difference_result], rax
+
+    mov rax, r12
+    imul rax, r13
+    mov qword [product_result], rax
+
+    mov rax, r12
+    xor edx, edx
+    div r13
+    mov qword [quotient_result], rax
+    mov qword [remainder_result], rdx
+
+    mov rax, qword [signed_number]
+    add rax, r13
+    mov qword [signed_result], rax
+
+    imul rax, r12, MULTIPLIER
+    mov qword [scaled_result], rax
+
     pop r15
     pop r14
     pop r13
