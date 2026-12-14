@@ -1,0 +1,8 @@
+*.o
+*.obj
+*.lst
+*.exe
+*.out
+build/
+.DS_Store
+*.swp
