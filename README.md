@@ -209,6 +209,6 @@ The instruction pointer (RIP) holds the address of the next instruction. The CPU
 
 ## F. Reflection
 
-In assembly every step has to be written explicitly. A value has no type by itself: the operand size (`byte`, `word`, `dword`, `qword`) and the instruction decide how it is read. Even a simple division needs RDX cleared, the dividend in RAX, and two different registers for the quotient and the remainder.
+In assembly every step has to be written explicitly. Unlike high-level languages, assembly requires explicit control over registers, memory addresses, operand sizes, and processor instructions. A value has no type by itself: the operand size (`byte`, `word`, `dword`, `qword`) and the instruction decide how it is read. Even a simple division needs RDX cleared, the dividend in RAX, and two different registers for the quotient and the remainder.
 
 The main difficulties were small details. The macOS linker could not find `main` without the `_` prefix, the program crashed at exit until the callee-saved registers were restored, and the memory window showed wrong numbers until the size of each variable was set correctly.
